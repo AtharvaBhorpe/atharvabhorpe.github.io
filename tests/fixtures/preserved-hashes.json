@@ -1,5 +1,5 @@
 {
-  "package-lock.json": "e4aeef0eff176a56cfef3d9843d867c22a5df1b324c0a91bd952bffc2dd45d2d",
+  "package-lock.json": "35f1bb2054963fc82d8e33e358ffe17b8efba1141be248092e6d3b7f8c8e83bb",
   "package.json": "33c269f15b0f25eeec47171a272cdecb4ed1adf24223288085fce2f4f1b4c9df",
   "public/downloads/microros/MICROROS_SETUP_INSTRUCTIONS_HUMBLE.md": "d9fffa8a5f7083e6915ab57fdc7a6325a51e5d215a06a9917c4edb8be20ff7b2",
   "public/downloads/microros/microros_esp32_sensors_humble.ino": "bf1d4ab6064c96e00c25f27cfb722fefab52618ccca7185dd67736aeb1858074",
@@ -57,5 +57,5 @@
   "src/styles/detail.css": "fb018bb9a4df0d284d0a03e1e65618d76669c5a37510507a09595caa29b1522e",
   "src/styles/production.css": "407e5f36d125d7d40fab6b8efc6fe1dfc24e2fa99f1acfc742c6d75d36c8dc64",
   "src/styles/project-anatomy.css": "e10deba0955c74451416192133590976129740674d65a878f1022e67be0f2b79",
-  "tests/navigation.cjs": "e642168acfd9a95e5e4dc95e5e8cad2319e6f294a565953cddb0b8518f3c16a6"
+  "tests/navigation.cjs": "37429c204ce7046805d482f4e04c338497246982613a8c6d156043bf19b81f1b"
 }

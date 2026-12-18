@@ -166,10 +166,12 @@ async function dockChecks(browser, origin, out) {
     await mode.waitForFunction(()=>!document.querySelector('.menu-toggle').hidden && document.activeElement===document.querySelector('.menu-toggle'));
     await mode.keyboard.press('Enter');assert(await mode.locator('main').evaluate(e=>e.inert));
     await input.send('Emulation.setTouchEmulationEnabled',{enabled:false});
-    // CDP removal reports pointer:none, not a real mouse. The compact rule includes it.
-    await mode.waitForFunction(()=>matchMedia('(pointer:none)').matches);
-    assert(await mode.locator('.menu-toggle').isVisible());
-    await mode.keyboard.press('Escape');assert.equal(await mode.locator('main').evaluate(e=>e.inert),false);
+    // CDP removal reports pointer:none in older Chrome (still compact) and pointer:fine in newer Chrome (desktop again).
+    await mode.waitForFunction(()=>matchMedia('(pointer:none),(pointer:fine)').matches);
+    if(await mode.evaluate(()=>matchMedia('(pointer:none)').matches)) {
+      assert(await mode.locator('.menu-toggle').isVisible());
+      await mode.keyboard.press('Escape');assert.equal(await mode.locator('main').evaluate(e=>e.inert),false);
+    } else await mode.waitForFunction(()=>!document.querySelector('main').inert && document.querySelector('.menu-toggle').hidden);
     assert(await exposed(mode.locator(':focus')),'Input-mode change preserves visible focus');
   } finally {await mode.close();}
   const safe=await browser.newPage({viewport:{width:820,height:768},hasTouch:true,reducedMotion:'reduce'});
