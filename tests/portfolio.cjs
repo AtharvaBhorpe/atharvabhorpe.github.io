@@ -44,7 +44,7 @@ for (const mode of ['light','dark']) {
 }
 const articles = fs.readdirSync(path.join(root,'dist/writing')).filter(id=>fs.statSync(path.join(root,'dist/writing',id)).isDirectory()).map(id=>`/writing/${id}/`);
 const allRoutes = [...pages,'/writing/',...articles];
-assert.equal(allRoutes.length, 16, 'All original routes remain');
+assert.equal(allRoutes.length, 17, 'All original routes remain');
 const report = {routes:[],responsive:[],motion:[],contrasts,limitations:['Physical Safari/iOS and native touch are not emulated by desktop Chromium.']};
 const sleep = ms => new Promise(resolve=>setTimeout(resolve,ms));
 (async () => {
@@ -147,7 +147,7 @@ const sleep = ms => new Promise(resolve=>setTimeout(resolve,ms));
       assert.equal(createHash('sha256').update(Buffer.from(await response.arrayBuffer())).digest('hex'),approvedAssets[file],file+' served bytes');
     }
     for(const privatePath of ['/.env','/README.md','/tests/portfolio.cjs','/resume-public.pdf']) assert.equal((await fetch(origin+privatePath)).status,404,privatePath+' not published');
-    console.log('All 16 routes, content, font bytes, palette contrast and public-file boundaries passed.');
+    console.log('All 17 routes, content, font bytes, palette contrast and public-file boundaries passed.');
 
     for(const width of [320,375,390,414,768,904,1199,1200,1440,1505]) for(const mode of ['light','dark']) {
       await page.setViewportSize({width,height:900});
